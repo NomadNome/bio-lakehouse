@@ -3,7 +3,7 @@
 **Purpose:** Automated daily workflow to ingest HealthKit + Peloton data from Downloads into the Bio Lakehouse, then push through Bronze → Silver → Gold.
 
 **Schedule:** Run daily at 8:30 AM EST
-**Working directory:** `/Users/nomathadejenkins/Desktop/Bio Lakehouse`
+**Working directory:** `$HOME/Projects/bio-lakehouse`
 **Python:** `.venv/bin/python` (Python 3.12 venv in project root)
 **AWS Region:** `us-east-1`
 
@@ -13,7 +13,7 @@
 
 Every morning the user exports two files to `~/Downloads/`:
 1. **HealthKit** — `export <N>.zip` (Apple Health export, ~178MB)
-2. **Peloton** — `KnownasNoma_workouts-<N>.csv` (full workout history)
+2. **Peloton** — `${PELOTON_EXPORT_PREFIX:?Set your export prefix}workouts-<N>.csv` (full workout history)
 
 Oura data is ingested automatically via Lambda (no action needed).
 
@@ -29,8 +29,8 @@ Find the most recently modified HealthKit zip and Peloton CSV in `~/Downloads/`:
 # HealthKit — newest zip matching "export*.zip"
 HK_ZIP=$(ls -t ~/Downloads/export*.zip 2>/dev/null | head -1)
 
-# Peloton — newest csv matching "KnownasNoma_workouts*.csv"
-PELO_CSV=$(ls -t ~/Downloads/KnownasNoma_workouts*.csv 2>/dev/null | head -1)
+# Peloton — newest csv matching "${PELOTON_EXPORT_PREFIX:?Set your export prefix}workouts*.csv"
+PELO_CSV=$(ls -t ~/Downloads/${PELOTON_EXPORT_PREFIX:?Set your export prefix}workouts*.csv 2>/dev/null | head -1)
 ```
 
 **Validation:** Both files must exist and have today's date (or yesterday's) as their modification date. If either file is missing or stale (modified more than 24 hours ago), STOP and notify the user: "HealthKit/Peloton export not found in Downloads. Please export from your phone first."
@@ -49,7 +49,7 @@ unzip -q "$HK_ZIP" -d /tmp/healthkit_daily_parse
 SINCE_DATE=$(date -v-1d +%Y-%m-%d)
 
 # Parse XML → Hive-partitioned CSVs
-cd "/Users/nomathadejenkins/Desktop/Bio Lakehouse"
+cd "$HOME/Projects/bio-lakehouse"
 .venv/bin/python scripts/parse_healthkit_export.py \
     --input /tmp/healthkit_daily_parse/apple_health_export/export.xml \
     --since "$SINCE_DATE" \
@@ -312,7 +312,7 @@ aws athena get-query-results --query-execution-id "$QID" --region us-east-1 --ou
 ## Step 10: Restart Streamlit
 
 ```bash
-cd "/Users/nomathadejenkins/Desktop/Bio Lakehouse"
+cd "$HOME/Projects/bio-lakehouse"
 bash run_streamlit.sh
 ```
 
@@ -326,7 +326,7 @@ This kills any existing Streamlit process, clears all caches (10-min TTL), and r
 
 | Resource | Value |
 |----------|-------|
-| Project dir | `/Users/nomathadejenkins/Desktop/Bio Lakehouse` |
+| Project dir | `$HOME/Projects/bio-lakehouse` |
 | Python venv | `.venv/bin/python` (Python 3.12) |
 | Bronze bucket | `bio-lakehouse-bronze-<ACCOUNT_ID>` |
 | Silver bucket | `bio-lakehouse-silver-<ACCOUNT_ID>` |

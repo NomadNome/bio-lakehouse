@@ -44,14 +44,13 @@ BRONZE_BUCKET = args["bronze_bucket"]
 SILVER_BUCKET = args["silver_bucket"]
 
 # Peloton export files are named <leaderboard-username>_workouts*.csv; the
-# prefix is per-user (multi-instance support). Optional arg keeps existing
-# deployments working before their stack passes it.
+# Explicit per-instance prefixes prevent a fallback to another account.
 if "--peloton_user_prefix" in sys.argv:
     PELOTON_USER_PREFIX = getResolvedOptions(sys.argv, ["peloton_user_prefix"])[
         "peloton_user_prefix"
     ]
 else:
-    PELOTON_USER_PREFIX = "KnownasNoma_"
+    raise ValueError("Set --peloton_user_prefix to your export prefix")
 
 print("Processing Peloton workout data...")
 

@@ -12,7 +12,7 @@ import pytest
 HANDLER_PATH = Path(__file__).parent.parent / "lambda" / "morning_briefing" / "handler.py"
 
 
-def load_handler(database="bio_diego_gold"):
+def load_handler(database="bio_secondary_gold"):
     mock_boto3 = MagicMock()
     with (
         patch.dict("sys.modules", {"boto3": mock_boto3}),
@@ -39,7 +39,7 @@ def test_all_briefing_queries_use_configured_gold_database():
     handler.build_briefing()
 
     assert len(queries) == 4
-    assert all("bio_diego_gold." in sql for sql in queries)
+    assert all("bio_secondary_gold." in sql for sql in queries)
     assert all("bio_gold." not in sql for sql in queries)
 
 

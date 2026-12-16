@@ -17,7 +17,7 @@ Parameters:
     Description: Glue database for the Silver layer (per-instance)
   PelotonUserPrefix:
     Type: String
-    Default: KnownasNoma_
+    MinLength: 1
     Description: Filename prefix of the user's Peloton exports (<username>_)
   EnableFailureAlerts:
     Type: String

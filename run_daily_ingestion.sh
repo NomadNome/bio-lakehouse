@@ -23,7 +23,7 @@ fi
 BIO_PREFIX="${BIO_PREFIX:-bio-lakehouse}"
 GOLD_DB="${BIO_ATHENA_DATABASE:-bio_gold}"
 STREAMLIT_PORT="${STREAMLIT_PORT:-8501}"
-PELOTON_EXPORT_PREFIX="${PELOTON_EXPORT_PREFIX:-KnownasNoma_}"
+PELOTON_EXPORT_PREFIX="${PELOTON_EXPORT_PREFIX:?Set your Peloton export prefix including the trailing underscore}"
 BIO_MFP_ENABLED="${BIO_MFP_ENABLED:-true}"
 
 case "$BIO_MFP_ENABLED" in

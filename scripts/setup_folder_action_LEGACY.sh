@@ -14,7 +14,7 @@ on adding folder items to theFolder after receiving theFiles
         set fileName to name of (info for aFile)
         if fileName starts with "export" and fileName ends with ".zip" then
             do shell script "mv " & quoted form of (POSIX path of aFile) & " " & quoted form of inboxPath
-        else if fileName starts with "KnownasNoma_workouts" and fileName ends with ".csv" then
+        else if fileName starts with "YOUR_USERNAME_workouts" and fileName ends with ".csv" then
             do shell script "mv " & quoted form of (POSIX path of aFile) & " " & quoted form of inboxPath
         else if fileName starts with "Nutrition-Summary" and fileName ends with ".csv" then
             do shell script "mv " & quoted form of (POSIX path of aFile) & " " & quoted form of inboxPath

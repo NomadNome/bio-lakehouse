@@ -619,7 +619,7 @@ elif page == "📊 Insights":
             # Instance-specific calibration note (set BIO_BODYCOMP_NOTE in .env; empty = hidden)
             _bodycomp_note = os.environ.get(
                 "BIO_BODYCOMP_NOTE",
-                "Baseline: Hume Health pod (Feb 20, 2026). Earlier data excluded due to dual-scale calibration on 2/19.",
+                "",
             )
             if _bodycomp_note:
                 st.caption(_bodycomp_note)

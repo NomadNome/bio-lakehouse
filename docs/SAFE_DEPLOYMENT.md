@@ -26,7 +26,7 @@ The repository can be tested locally without changing AWS. Infrastructure change
 ## Instance-specific DynamoDB handling
 
 - **Primary:** The numeric live table was reconciled on 2026-09-06 using the AWS-supported retain, detach, and import sequence. An on-demand backup was taken first, all 22,154 items remained present, and resource drift was `IN_SYNC` after import.
-- **Second instance:** The empty string-key table was retained and replaced with `bio_diego_ingestion_log_v2`, which uses a numeric timestamp key. Keep the legacy table through the observation window.
+- **Second instance:** The empty string-key table was retained and replaced with the replacement ingestion log for that instance, which uses a numeric timestamp key. Keep the legacy table through the observation window.
 
 ## Rollout record — 2026-09-06
 

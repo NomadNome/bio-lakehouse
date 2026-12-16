@@ -4,7 +4,7 @@
 # avoid iCloud/Spotlight I/O overhead and macOS TCC launchd restrictions).
 #
 # Default launch serves the primary instance (.env, port 8501).
-# A second instance: ENV_FILE=.env.diego bash run_streamlit.sh  → port from
+# A second instance: ENV_FILE=.env.secondary bash run_streamlit.sh  → port from
 # that file's STREAMLIT_PORT (e.g. 8502). Both can run simultaneously.
 PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
 VENV="$HOME/.local/share/bio-lakehouse-venv"

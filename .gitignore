@@ -67,3 +67,9 @@ inbox/
 .env.*
 !.env.example
 !.env.oura.example
+
+# Generated artifacts in alternate local instance directories
+**/readiness_predictor/metrics.json
+*.joblib
+*.db-wal
+*.db-shm

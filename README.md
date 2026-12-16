@@ -1,31 +1,20 @@
-# Bio-Optimization Data Lakehouse & Insights Engine
+# Bio Lakehouse
 
-> **Production AI infrastructure blueprint: Serverless lakehouse (AWS) + Claude integration with data governance, security, and operational monitoring. Demonstrates enterprise AI deployment patterns on real biometric data.**
+I wanted to ask one question across several apps. How does my sleep relate to how I feel after a workout?
 
-A fully operational health-analytics system that demonstrates end-to-end data engineering: from ingestion through ETL to AI-powered analytics. Built on AWS using medallion architecture (Bronze/Silver/Gold), this platform processes real biometric data from Oura Ring, Apple HealthKit (Hume Body Pod & Apple Watch Series 9), Peloton, and MyFitnessPal, exposes it via Athena SQL, and delivers insights through natural language queries, automated reports, health alerts, and a morning briefing pipeline.
+Bio Lakehouse combines Oura, Apple HealthKit, Peloton and optional MyFitnessPal exports in a serverless AWS data pipeline. A local dashboard lets me ask a question in plain English, inspect the SQL that Claude generated and see the results from Amazon Athena.
 
-## Why This Matters
+### Why the dashboard uses a seven-day average
 
-Enterprise AI fails not because models are bad, but because the infrastructure can't support them at scale. This project solves the hard problems:
+A model looked promising during development. On the next 57 days of unseen data, a seven-day average predicted readiness more accurately. The dashboard now falls back to the average when the model loses that comparison.
 
-- **Data Governance**: How do you ensure AI models query clean, validated data? &rarr; Medallion architecture with automated quality checks
-- **Security**: How do you handle sensitive data (biometrics = PII)? &rarr; Encrypted ingestion, IAM isolation, audit logging
-- **Reliability**: How do you prevent AI systems from breaking in production? &rarr; Event-driven architecture, retry logic, and 250+ unit tests in CI
-- **Cost**: How do you avoid runaway cloud bills? &rarr; Serverless pay-per-query, result caching, optimized Athena views
+## Explore the project
 
-This isn't a toy project -- it's a blueprint for deploying AI systems in regulated industries (healthcare, finance, government).
+- [Follow a question from plain English to SQL](insights_engine/core/nl_to_sql.py) or see [example questions and timings](#nl-to-sql-benchmarks).
+- [Trace the data pipeline](#architecture) from raw files through the reporting tables.
+- [See how I evaluated the forecast](#readiness-predictor) and [inspect the aggregate results](docs/readiness-summary.json).
 
-**What this demonstrates:**
-
-- **Data Governance**: Medallion architecture with clear lineage (Bronze &rarr; Silver &rarr; Gold), DynamoDB ingestion logging, and schema validation at each layer
-- **AI Infrastructure**: Claude integration with prompt engineering, schema-aware queries, and result caching
-- **Security Controls**: IAM least-privilege roles, SSE-AES256 encryption, OAuth token management, and operational audit records via DynamoDB
-- **Distributed Systems**: PySpark ETL, event-driven Lambda triggers, and serverless orchestration
-- **Operational Reliability**: CloudWatch monitoring, automated daily ingestion, and weekly reporting
-
-Unlike synthetic demos, this system runs daily against real biometric data. It proves not just technical knowledge, but the operational discipline required to deploy AI systems in regulated environments (healthcare data, PII handling).
-
-The same patterns used here -- metadata-driven governance, encrypted ingestion pipelines, AI-powered analytics with audit trails -- are foundational to deploying Claude/GPT/Databricks at scale in enterprise environments.
+This is a personal engineering project. The dashboard runs locally and the examples below describe one implementation. The project has no public dashboard or clinical validation. Model calls can send prompts, schema details and selected results to an external provider. Review the data flow before connecting your own sources.
 
 ## Key Technical Achievements
 
@@ -41,7 +30,7 @@ The same patterns used here -- metadata-driven governance, encrypted ingestion p
 | **Automation** | Daily pipeline orchestration, health alerts (SNS), morning briefing, weekly reports |
 | **App** | 9-page Streamlit dashboard with Coach, What-If simulator, experiment tracker, and FHIR export |
 | **Testing** | 250+ unit tests with automated Python 3.12 CI |
-| **Performance** | Desktop I/O optimization (imports: 600s &rarr; <1s), Athena result caching, sub-20s query response |
+| **Performance** | Desktop I/O optimization (imports: 600s &rarr; <1s), Athena result caching, example query times of 7.2–21.4 seconds |
 
 **Data Volume**: 860+ workouts &bull; 280+ daily readiness samples &bull; multi-year HealthKit history &bull; 14+ Gold views
 **Operations**: Ingestion running since 2026-02-17 with CloudWatch and ingestion-log monitoring
@@ -121,7 +110,7 @@ The architecture demonstrates controls commonly used in regulated environments, 
 - **Automated Weekly Reports** -- Claude-narrated HTML/PDF reports with key metrics, delivered to S3 every Monday
 - **Correlation Discovery** -- Automated Spearman correlation scan across all metric pairs with statistical rigor
 - **Experiment Tracker** -- Track interventions (diet, training, sleep) with Bayesian before/after and descriptive pre-trend analysis; results are explicitly labeled observational
-- **FHIR R4 Export** -- Healthcare-grade biometric export (HR, steps, HRV, VO2, weight, SpO2) for EHR interoperability
+- **FHIR R4 Export** -- Example biometric export (HR, steps, HRV, VO2, weight, SpO2) for EHR interoperability
 - **14+ Gold Layer Views** -- Pre-computed analytics: energy states, workout optimization, overtraining risk, training load, sleep architecture, temperature trends
 - **Interactive Dashboard** -- 9-page Streamlit app with dark-themed Plotly charts, collapsible SQL, data export, PDF generation
 - **Medallion Architecture** -- Bronze/Silver/Gold data layers with 7 CloudFormation stacks, Glue ETL, Lambda ingestion triggers
@@ -134,7 +123,7 @@ The architecture demonstrates controls commonly used in regulated environments, 
 | Infrastructure | AWS CloudFormation (7 stacks), S3, Lambda, DynamoDB, EventBridge, SNS |
 | ETL | AWS Glue (PySpark), dbt-core 1.11 (dbt-athena) |
 | Query | Amazon Athena (Presto/Trino SQL) |
-| AI | Claude Sonnet 4.6 (NL-to-SQL, narrative generation, correlation interpretation) |
+| AI | Claude Sonnet (NL-to-SQL, narrative generation, correlation interpretation) |
 | ML | scikit-learn, optional XGBoost/LightGBM, Optuna, MLflow |
 | Analytics | Python, pandas, SciPy, statsmodels (LOWESS) |
 | Visualization | Plotly, WeasyPrint (PDF export) |
@@ -221,10 +210,10 @@ bio-lakehouse/
 │   ├── run_weekly_report.py           # CLI (--pdf flag for PDF output)
 │   ├── run_correlation_discovery.py   # Weekly correlation scan
 │   ├── parse_healthkit_export.py      # HealthKit XML → partitioned CSVs
-│   ├── daily_ingestion_wrapper.sh     # LaunchD entry point
+│   ├── daily_ingestion_wrapper_LEGACY.sh     # LaunchD entry point
 │   ├── move_downloads_to_inbox.sh     # Auto-organize exported files
 │   ├── check_pipeline_health.sh       # Pipeline freshness monitor
-│   └── setup_folder_action.sh         # macOS Folder Action setup
+│   └── setup_folder_action_LEGACY.sh         # macOS Folder Action setup
 ├── run_daily_ingestion.sh             # Full 12-step pipeline script
 ├── run_streamlit.sh                   # Launch Streamlit (fast path)
 ├── tests/                             # 250+ unit tests with CI
@@ -234,6 +223,25 @@ bio-lakehouse/
 ```
 
 ## Quick Start
+
+### Run the tests locally
+
+From the repository root, use Python 3.12. This path requires no live AWS resources or personal exports.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-ci.txt
+python -m pytest -q
+```
+
+### Run your own instance
+
+The following commands assume your own AWS stacks, dbt profile, and data are already configured. Review [deployment notes](docs/SAFE_DEPLOYMENT.md) first. Live calls and AWS jobs may incur charges. Keep exports, credentials, fitted models and per-day evaluation results local. To enable predictions, retrain on your own data.
+
+Set `PELOTON_EXPORT_PREFIX` in your private environment file and `PelotonUserPrefix` in the Silver stack to your own export prefix including its trailing underscore. Set the same prefix for the macOS inbox mover. The launchd plists are templates. Replace `__HOME__` in installed copies with your absolute home directory and review paths before loading them. The optional OAuth wrapper takes an environment file and an SSM parameter path as arguments.
+
+
 
 **Prerequisites:** Python 3.12, AWS CLI configured, Anthropic API key.
 
@@ -258,7 +266,7 @@ export BIO_ATHENA_RESULTS_BUCKET="bio-lakehouse-athena-results-<AWS_ACCOUNT_ID>"
 cd dbt_bio_lakehouse && dbt run && cd ..
 
 # 5. Launch Streamlit
-bash run_streamlit.sh
+python -m streamlit run insights_engine/app.py --server.address 127.0.0.1
 # → Opens http://localhost:8501
 
 # 6. Generate a weekly report
@@ -270,6 +278,8 @@ pytest tests/ -v
 # → 250+ tests covering ETL, Athena, insights, FHIR, alerts, ML, NL-to-SQL
 
 # 8. Run full daily pipeline (ingestion → ETL → Gold → Streamlit → Briefing)
+# The macOS runner expects ~/Projects/bio-lakehouse and a venv at
+# ~/.local/share/bio-lakehouse-venv. Review its paths before use.
 bash run_daily_ingestion.sh
 ```
 
@@ -404,7 +414,7 @@ Alerts are delivered via SNS email.
 ---
 ## Data Ingestion Automation
 
-This project implements **two parallel ingestion strategies** for real-world biometric data:
+This project implements **three ingestion paths** for real-world biometric data:
 
 ### 1. Serverless Lambda Ingestion (Oura API)
 
@@ -477,7 +487,7 @@ to the dashboard and is labeled as historical.
 | Application services | Athena caching, NL-to-SQL validation, alerts, morning briefing, weekly reports |
 | Data exchange and ML | FHIR bundles, leakage controls, temporal holdout evaluation, baseline fallback |
 | Infrastructure | CloudFormation notification, parameterization, and trigger defaults |
-| **Total** | **254 tests across 19 files**, automated in Python 3.12 CI |
+| **Total** | **259 Python tests**, automated in Python 3.12 CI |
 
 ### Ingestion Monitoring
 
@@ -498,23 +508,9 @@ aws dynamodb scan \
 
 ---
 
-## Monthly AWS Cost
+## Cost considerations
 
-Running a personal data lakehouse on AWS costs less than a streaming subscription:
-
-| Service | Usage | Monthly Cost |
-|---------|-------|-------------|
-| S3 (Bronze/Silver/Gold) | ~2 GB stored, ~1K requests/day | $0.05 |
-| AWS Glue | 4 normalizers × 3 DPU × ~2 min/day | ~$2.50 |
-| Glue Crawlers | 2 crawlers × ~1 min/day | ~$0.30 |
-| Athena | ~50 queries/day × ~10 MB scanned | ~$0.25 |
-| Lambda | 5 functions × ~30 invocations/day | ~$0.00 (free tier) |
-| DynamoDB | ~30 writes/day, on-demand | ~$0.00 (free tier) |
-| EventBridge | ~10 rules | ~$0.00 (free tier) |
-| SNS | ~2 emails/day | ~$0.00 (free tier) |
-| **Total** | | **~$3.10/month** |
-
-Key cost decisions: Athena pay-per-query over Redshift clusters ($0.25/month vs $180+/month). Glue over EMR (no idle cluster costs). Result caching in AthenaClient eliminates redundant scans. Parquet columnar format in Gold layer minimizes bytes scanned per query.
+Storage, Glue compute time, crawler frequency, Athena scans and model calls all affect cost. The project uses Parquet reporting tables and cached query results to reduce repeat scans. Check your own usage and pricing before enabling recurring jobs.
 
 ---
 
@@ -536,7 +532,7 @@ Even at the current small data volume, PySpark demonstrates distributed ETL patt
 dbt provides version-controlled, testable SQL transformations with dependency management. The `dbt_bio_lakehouse` project defines all Gold views as models, making the analytics layer reproducible and auditable. Runs via a Glue Python shell job.
 
 **Why Local Streamlit vs Cloud Deployment?**
-Privacy-first: biometric data stays in AWS + local machine. No public endpoints. Demonstrates you can build production-quality UIs without exposing sensitive data.
+The dashboard binds to localhost. The language features use external API calls. Review the prompts and reporting code before enabling them for sensitive inputs.
 
 **Why Desktop I/O Optimization?**
 macOS Spotlight/Finder adds massive I/O overhead to files under `~/Desktop/`. The venv and source code live physically at `~/.local/share/bio-lakehouse-*` to bypass this. Reduced import time from 600s to <1s.
@@ -561,7 +557,7 @@ All correlations report p-values and sample sizes. Uses non-parametric tests (Ma
 - Pipeline orchestrator &rarr; Event-driven workflow management (Step Functions alternative)
 - What-If simulator &rarr; Decision support systems for planning and forecasting
 
-The patterns here -- event-driven ingestion, metadata-driven governance, AI-powered analytics -- are identical to what enterprise teams need to operationalize AI at scale.
+These examples illustrate design choices that would need separate review for enterprise use.
 
 ---
 
@@ -641,7 +637,7 @@ The next-day readiness pipeline compares Ridge, ElasticNet, GradientBoosting, XG
 | 57-day holdout RMSE | 6.485 | 5.335 |
 | 57-day holdout R² | -0.418 | 0.040 |
 
-LightGBM won development model selection but did not generalize better than the baseline on the held-out period (July 11 through September 5, 2026). The saved metrics therefore set `model_recommended=false`, and inference automatically serves the rolling baseline rather than the weaker ML estimate.
+LightGBM won development model selection but did not generalize better than the baseline on the held-out period (July 11 through September 5, 2026). The private training metrics therefore set `model_recommended=false`, and inference automatically serves the rolling baseline rather than the weaker ML estimate.
 
 The displayed 80% range is calibrated from the 57 held-out baseline errors (±7.14 readiness points). It is labeled as an empirical error range rather than a model confidence interval. The out-of-sample backtest contains development walk-forward predictions and the untouched holdout only; it no longer mixes in-sample fitted values into performance charts.
 

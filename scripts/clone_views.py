@@ -5,8 +5,8 @@ Used when standing up a new instance: the crawler creates the base table and
 dbt builds its models, but the app-facing views (dashboard_30day,
 sleep_performance_prediction, ...) live in the Gold database itself.
 
-    python scripts/clone_views.py bio_gold bio_diego_gold \
-        --results-bucket bio-lakehouse-diego-athena-results-069899605581
+    python scripts/clone_views.py bio_gold bio_secondary_gold \
+        --results-bucket bio-lakehouse-secondary-athena-results-<ACCOUNT_ID>
 
 Fetches SHOW CREATE VIEW for each VIRTUAL_VIEW in the source DB, rewrites the
 database qualifier, and executes CREATE OR REPLACE VIEW in the target DB.

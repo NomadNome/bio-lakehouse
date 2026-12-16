@@ -4,7 +4,7 @@
 #
 # Usage:
 #   ./scripts/retrain_model.sh
-#   ENV_FILE=.env.diego ./scripts/retrain_model.sh
+#   ENV_FILE=.env.secondary ./scripts/retrain_model.sh
 
 set -euo pipefail
 

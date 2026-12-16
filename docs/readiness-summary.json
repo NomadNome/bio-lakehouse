@@ -1,0 +1,14 @@
+{
+  "n_samples": 285,
+  "development_samples": 228,
+  "holdout_samples": 57,
+  "best_model": "LightGBM",
+  "prediction_source": "rolling_7d_baseline",
+  "model_recommended": false,
+  "cv_mae": 4.38,
+  "baseline_cv_mae": 4.69,
+  "holdout_mae": {
+    "candidate": 4.815,
+    "rolling_7d": 4.045
+  }
+}

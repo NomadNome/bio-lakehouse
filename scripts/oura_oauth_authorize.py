@@ -6,7 +6,7 @@ through an OAuth2 app. This script performs the authorization-code flow once
 and stores the resulting token bundle in SSM for the ingest Lambda:
 
     python scripts/oura_oauth_authorize.py \
-        --ssm-param /bio-lakehouse-diego/oura-oauth \
+        --ssm-param /bio-lakehouse-secondary/oura-oauth \
         --client-id <id> [--client-secret-env OURA_CLIENT_SECRET]
 
 Flow: opens the browser to Oura's authorize page (the account owner logs in

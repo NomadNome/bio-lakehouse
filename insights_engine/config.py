@@ -167,6 +167,6 @@ GOLD_VIEWS = [
 ]
 
 # Fully-qualified database names for SQL construction (multi-instance support:
-# a second user's instance points these at e.g. bio_diego_gold via env)
+# a second user's instance points these at e.g. bio_secondary_gold via env)
 GOLD_DB = AWS_CONFIG["athena_database"]
 SILVER_DB = AWS_CONFIG["athena_silver_database"]
