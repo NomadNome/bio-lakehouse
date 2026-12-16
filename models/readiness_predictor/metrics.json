@@ -1,15 +1,17 @@
 {
-  "n_samples": 119,
+  "n_samples": 285,
   "sample_size_warning": false,
+  "development_samples": 228,
+  "holdout_samples": 57,
   "feature_cols": [
-    "hrv_2day_change",
-    "resting_hr",
-    "sleep_score_3d_avg",
     "readiness_7d_avg",
-    "ctl",
+    "resting_hr",
+    "total_sleep_score",
     "deep_sleep_score",
     "day_of_week",
-    "tsb"
+    "ctl",
+    "cumulative_tss_3d",
+    "sleep_debt_7d"
   ],
   "feature_selection_meta": {
     "leaky_excluded": [
@@ -18,112 +20,154 @@
       "combined_wellness_score"
     ],
     "corr_filtered_out": [
-      "sleep_score",
       "atl"
     ],
     "mi_scores": {
-      "sleep_score": 0.0,
-      "deep_sleep_score": 0.0723,
-      "rem_sleep_score": 0.0164,
-      "total_sleep_score": 0.0027,
-      "hrv_balance_score": 0.0,
-      "resting_hr": 0.1158,
-      "hrv_ms": 0.0,
-      "had_workout": 0.0,
-      "tss": 0.0214,
-      "readiness_7d_avg": 0.1109,
-      "sleep_score_3d_avg": 0.1142,
-      "readiness_3d_slope": 0.0,
-      "cumulative_tss_3d": 0.0,
-      "cumulative_tss_7d": 0.0029,
-      "ctl": 0.0785,
-      "atl": 0.0029,
-      "tsb": 0.0384,
-      "day_of_week": 0.0655,
-      "workouts_last_7d": 0.0,
-      "sleep_baseline_14d": 0.0071,
-      "sleep_deficit_daily": 0.0,
-      "hrv_2day_change": 0.1337,
-      "sleep_debt_7d": 0.0165
+      "sleep_score": 0,
+      "deep_sleep_score": 0.0579,
+      "rem_sleep_score": 0,
+      "total_sleep_score": 0.0719,
+      "hrv_balance_score": 0,
+      "resting_hr": 0.0875,
+      "hrv_ms": 0,
+      "had_workout": 0.0187,
+      "tss": 0.0176,
+      "readiness_7d_avg": 0.1792,
+      "sleep_score_3d_avg": 0.0349,
+      "readiness_3d_slope": 0,
+      "cumulative_tss_3d": 0.0396,
+      "cumulative_tss_7d": 0,
+      "ctl": 0.0422,
+      "atl": 0,
+      "tsb": 0,
+      "day_of_week": 0.0518,
+      "workouts_last_7d": 0,
+      "sleep_baseline_14d": 0.014,
+      "sleep_deficit_daily": 0,
+      "hrv_2day_change": 0.0162,
+      "sleep_debt_7d": 0.0358
     }
   },
-  "best_model": "GradientBoosting",
+  "best_model": "LightGBM",
   "best_params": {
-    "n_estimators": 53,
+    "n_estimators": 95,
     "max_depth": 2,
-    "min_samples_leaf": 15,
-    "learning_rate": 0.07030315602296222
+    "min_child_samples": 16,
+    "learning_rate": 0.06485618348127581
   },
-  "cv_folds": 12,
-  "cv_mae": 4.65,
-  "cv_rmse": 5.76,
-  "cv_r2": -1.515,
+  "evaluation": {
+    "n_holdout": 57,
+    "start_date": "2026-07-11 00:00:00",
+    "end_date": "2026-09-05 00:00:00",
+    "model": {
+      "mae": 4.815,
+      "rmse": 6.485,
+      "r2": -0.418
+    },
+    "baseline": {
+      "mae": 4.045,
+      "rmse": 5.335,
+      "r2": 0.04
+    },
+    "beats_baseline": false,
+    "prediction_interval": {
+      "method": "held_out_absolute_error",
+      "n_calibration": 57,
+      "absolute_error_p80": 7.9,
+      "absolute_error_p95": 13.73
+    },
+    "baseline_prediction_interval": {
+      "method": "held_out_absolute_error",
+      "n_calibration": 57,
+      "absolute_error_p80": 7.14,
+      "absolute_error_p95": 11.71
+    }
+  },
+  "prediction_source": "rolling_7d_baseline",
+  "prediction_interval": {
+    "method": "held_out_absolute_error",
+    "n_calibration": 57,
+    "absolute_error_p80": 7.14,
+    "absolute_error_p95": 11.71
+  },
+  "model_recommended": false,
+  "cv_folds": 28,
+  "cv_mae": 4.38,
+  "cv_rmse": 6.23,
+  "cv_r2": 0.015,
   "naive_baseline": {
     "name": "NaiveBaseline_7d_avg",
-    "cv_mae": 4.7,
-    "cv_rmse": 5.69,
-    "cv_r2": -1.064,
-    "cv_folds": 12
+    "cv_mae": 4.69,
+    "cv_rmse": 6.33,
+    "cv_r2": -0.015,
+    "cv_observations": 196
   },
   "candidate_comparison": {
     "Ridge": {
-      "cv_mae": 4.97,
-      "cv_rmse": 5.95,
-      "cv_r2": -1.909,
-      "cv_folds": 12
+      "cv_mae": 4.72,
+      "cv_rmse": 6.66,
+      "cv_r2": -0.124,
+      "cv_folds": 28,
+      "cv_observations": 196
     },
     "ElasticNet": {
-      "cv_mae": 4.76,
-      "cv_rmse": 5.64,
-      "cv_r2": -1.628,
-      "cv_folds": 12
+      "cv_mae": 4.63,
+      "cv_rmse": 6.33,
+      "cv_r2": -0.017,
+      "cv_folds": 28,
+      "cv_observations": 196
     },
     "GradientBoosting": {
-      "cv_mae": 4.68,
-      "cv_rmse": 5.8,
-      "cv_r2": -1.503,
-      "cv_folds": 12
+      "cv_mae": 4.43,
+      "cv_rmse": 6.22,
+      "cv_r2": 0.019,
+      "cv_folds": 28,
+      "cv_observations": 196
     },
     "XGBoost": {
-      "cv_mae": 5.21,
-      "cv_rmse": 6.09,
-      "cv_r2": -1.682,
-      "cv_folds": 12
+      "cv_mae": 4.62,
+      "cv_rmse": 6.3,
+      "cv_r2": -0.005,
+      "cv_folds": 28,
+      "cv_observations": 196
     },
     "LightGBM": {
-      "cv_mae": 4.82,
-      "cv_rmse": 5.92,
-      "cv_r2": -1.676,
-      "cv_folds": 12
+      "cv_mae": 4.5,
+      "cv_rmse": 6.3,
+      "cv_r2": -0.005,
+      "cv_folds": 28,
+      "cv_observations": 196
     }
   },
   "tuning_results": {
     "GradientBoosting": {
       "best_params": {
-        "n_estimators": 53,
-        "max_depth": 2,
-        "min_samples_leaf": 15,
-        "learning_rate": 0.07030315602296222
+        "n_estimators": 56,
+        "max_depth": 3,
+        "min_samples_leaf": 13,
+        "learning_rate": 0.04666963767236924
       },
-      "best_mae": 4.65
+      "best_mae": 4.39
     },
-    "ElasticNet": {
+    "LightGBM": {
       "best_params": {
-        "alpha": 0.601898723123435,
-        "l1_ratio": 0.2605698323594136
+        "n_estimators": 95,
+        "max_depth": 2,
+        "min_child_samples": 16,
+        "learning_rate": 0.06485618348127581
       },
-      "best_mae": 4.7
+      "best_mae": 4.38
     }
   },
   "feature_importances": {
-    "ctl": 0.20813014558721338,
-    "tsb": 0.20529214097043472,
-    "resting_hr": 0.18823479476512311,
-    "hrv_2day_change": 0.13118041663562285,
-    "day_of_week": 0.10528662061628088,
-    "readiness_7d_avg": 0.10382464777868583,
-    "sleep_score_3d_avg": 0.044338881580613,
-    "deep_sleep_score": 0.013712352066026176
+    "day_of_week": 56,
+    "sleep_debt_7d": 42,
+    "readiness_7d_avg": 36,
+    "deep_sleep_score": 33,
+    "cumulative_tss_3d": 24,
+    "resting_hr": 21,
+    "total_sleep_score": 18,
+    "ctl": 14
   },
   "cv_details": [
     {
@@ -131,108 +175,532 @@
       "test_start": 30,
       "test_end": 37,
       "n_train": 30,
-      "mae": 6.678221332962871,
-      "rmse": 9.038478483979855,
-      "r2": -0.509430834073519
+      "mae": 8.047619047619051,
+      "rmse": 8.636394015287957,
+      "r2": -0.37812133400368797,
+      "feature_cols": [
+        "resting_hr",
+        "total_sleep_score",
+        "cumulative_tss_3d",
+        "hrv_balance_score",
+        "tsb",
+        "sleep_score_3d_avg",
+        "hrv_ms",
+        "day_of_week"
+      ]
     },
     {
       "train_end": 37,
       "test_start": 37,
       "test_end": 44,
       "n_train": 37,
-      "mae": 4.285343443938975,
-      "rmse": 5.296054406278358,
-      "r2": 0.08130921026820837
+      "mae": 3.09977052213545,
+      "rmse": 4.096375591264351,
+      "r2": 0.45037810411055357,
+      "feature_cols": [
+        "resting_hr",
+        "hrv_balance_score",
+        "hrv_ms",
+        "readiness_3d_slope",
+        "tsb",
+        "day_of_week",
+        "tss",
+        "sleep_score"
+      ]
     },
     {
       "train_end": 44,
       "test_start": 44,
       "test_end": 51,
       "n_train": 44,
-      "mae": 5.189357306308728,
-      "rmse": 6.077375953598203,
-      "r2": -4.875942940218539
+      "mae": 2.410404037176743,
+      "rmse": 2.86893948611321,
+      "r2": -0.3094476460194706,
+      "feature_cols": [
+        "resting_hr",
+        "hrv_balance_score",
+        "hrv_ms",
+        "cumulative_tss_3d",
+        "tsb",
+        "tss",
+        "day_of_week",
+        "sleep_baseline_14d"
+      ]
     },
     {
       "train_end": 51,
       "test_start": 51,
       "test_end": 58,
       "n_train": 51,
-      "mae": 2.4357717250932587,
-      "rmse": 2.759906001523745,
-      "r2": 0.5063002966599306
+      "mae": 3.2240026109010733,
+      "rmse": 3.87174409088726,
+      "r2": 0.028399850581084296,
+      "feature_cols": [
+        "resting_hr",
+        "tsb",
+        "readiness_7d_avg",
+        "cumulative_tss_3d",
+        "sleep_score_3d_avg",
+        "sleep_deficit_daily",
+        "deep_sleep_score",
+        "sleep_baseline_14d"
+      ]
     },
     {
       "train_end": 58,
       "test_start": 58,
       "test_end": 65,
       "n_train": 58,
-      "mae": 2.5392153875883445,
-      "rmse": 3.256172026711223,
-      "r2": -0.5015322459806271
+      "mae": 3.504073670406289,
+      "rmse": 3.950238308474628,
+      "r2": -1.2098692254141161,
+      "feature_cols": [
+        "resting_hr",
+        "tsb",
+        "readiness_7d_avg",
+        "hrv_2day_change",
+        "sleep_baseline_14d",
+        "deep_sleep_score",
+        "tss",
+        "ctl"
+      ]
     },
     {
       "train_end": 65,
       "test_start": 65,
       "test_end": 72,
       "n_train": 65,
-      "mae": 6.564202638187035,
-      "rmse": 8.396606738924289,
-      "r2": -0.7395001166562396
+      "mae": 7.2696601027281265,
+      "rmse": 9.856281660423424,
+      "r2": -1.3968620948189114,
+      "feature_cols": [
+        "resting_hr",
+        "tsb",
+        "readiness_7d_avg",
+        "hrv_2day_change",
+        "hrv_balance_score",
+        "workouts_last_7d",
+        "sleep_baseline_14d",
+        "tss"
+      ]
     },
     {
       "train_end": 72,
       "test_start": 72,
       "test_end": 79,
       "n_train": 72,
-      "mae": 9.410227618656492,
-      "rmse": 10.861299096878776,
-      "r2": -1.5330513082914656
+      "mae": 10.087341857228457,
+      "rmse": 12.256090240584951,
+      "r2": -2.2254056315875217,
+      "feature_cols": [
+        "resting_hr",
+        "tss",
+        "hrv_2day_change",
+        "readiness_7d_avg",
+        "deep_sleep_score",
+        "day_of_week",
+        "tsb",
+        "hrv_balance_score"
+      ]
     },
     {
       "train_end": 79,
       "test_start": 79,
       "test_end": 86,
       "n_train": 79,
-      "mae": 3.062591945222329,
-      "rmse": 4.179298495402793,
-      "r2": 0.4716911976727618
+      "mae": 2.2701575228517754,
+      "rmse": 2.9161004021524293,
+      "r2": 0.7427910887554048,
+      "feature_cols": [
+        "resting_hr",
+        "deep_sleep_score",
+        "hrv_2day_change",
+        "readiness_7d_avg",
+        "tss",
+        "tsb",
+        "day_of_week",
+        "sleep_debt_7d"
+      ]
     },
     {
       "train_end": 86,
       "test_start": 86,
       "test_end": 93,
       "n_train": 86,
-      "mae": 4.664777962707021,
-      "rmse": 5.461060331157861,
-      "r2": -8.133348856792212
+      "mae": 4.269852779814924,
+      "rmse": 4.556494314818749,
+      "r2": -5.35825238504877,
+      "feature_cols": [
+        "resting_hr",
+        "deep_sleep_score",
+        "tsb",
+        "sleep_debt_7d",
+        "hrv_2day_change",
+        "readiness_7d_avg",
+        "tss",
+        "rem_sleep_score"
+      ]
     },
     {
       "train_end": 93,
       "test_start": 93,
       "test_end": 100,
       "n_train": 93,
-      "mae": 2.1638341225396465,
-      "rmse": 2.647462429783651,
-      "r2": 0.466702160654221
+      "mae": 2.8827130472529325,
+      "rmse": 3.5551822957675014,
+      "r2": 0.0383125207285786,
+      "feature_cols": [
+        "resting_hr",
+        "deep_sleep_score",
+        "tsb",
+        "sleep_debt_7d",
+        "day_of_week",
+        "readiness_7d_avg",
+        "tss",
+        "sleep_baseline_14d"
+      ]
     },
     {
       "train_end": 100,
       "test_start": 100,
       "test_end": 107,
       "n_train": 100,
-      "mae": 4.768034025923845,
-      "rmse": 6.22155857495884,
-      "r2": -0.13167169688576896
+      "mae": 4.692113313082629,
+      "rmse": 6.102329715697995,
+      "r2": -0.08871298925742721,
+      "feature_cols": [
+        "resting_hr",
+        "readiness_7d_avg",
+        "tsb",
+        "ctl",
+        "day_of_week",
+        "tss",
+        "sleep_debt_7d",
+        "deep_sleep_score"
+      ]
     },
     {
       "train_end": 107,
       "test_start": 107,
       "test_end": 114,
       "n_train": 107,
-      "mae": 4.013503799430789,
-      "rmse": 4.911634300105188,
-      "r2": -3.282910954349708
+      "mae": 3.967809906204995,
+      "rmse": 5.082868760149548,
+      "r2": -3.586747053667776,
+      "feature_cols": [
+        "resting_hr",
+        "readiness_7d_avg",
+        "day_of_week",
+        "tsb",
+        "sleep_score_3d_avg",
+        "tss",
+        "ctl",
+        "deep_sleep_score"
+      ]
+    },
+    {
+      "train_end": 114,
+      "test_start": 114,
+      "test_end": 121,
+      "n_train": 114,
+      "mae": 2.7122430706437655,
+      "rmse": 3.2320270441851173,
+      "r2": -1.1874100081318608,
+      "feature_cols": [
+        "resting_hr",
+        "readiness_7d_avg",
+        "sleep_score_3d_avg",
+        "tsb",
+        "deep_sleep_score",
+        "day_of_week",
+        "ctl",
+        "sleep_debt_7d"
+      ]
+    },
+    {
+      "train_end": 121,
+      "test_start": 121,
+      "test_end": 128,
+      "n_train": 121,
+      "mae": 5.49064812803723,
+      "rmse": 6.136634925851581,
+      "r2": -0.3068386136302341,
+      "feature_cols": [
+        "resting_hr",
+        "sleep_score_3d_avg",
+        "readiness_7d_avg",
+        "hrv_2day_change",
+        "ctl",
+        "deep_sleep_score",
+        "day_of_week",
+        "tsb"
+      ]
+    },
+    {
+      "train_end": 128,
+      "test_start": 128,
+      "test_end": 135,
+      "n_train": 128,
+      "mae": 3.690468977259203,
+      "rmse": 4.076267332582987,
+      "r2": 0.15541305708767894,
+      "feature_cols": [
+        "resting_hr",
+        "sleep_score_3d_avg",
+        "readiness_7d_avg",
+        "day_of_week",
+        "hrv_2day_change",
+        "deep_sleep_score",
+        "sleep_debt_7d",
+        "tsb"
+      ]
+    },
+    {
+      "train_end": 135,
+      "test_start": 135,
+      "test_end": 142,
+      "n_train": 135,
+      "mae": 3.5653146803219733,
+      "rmse": 4.291570068882787,
+      "r2": 0.10113435343585675,
+      "feature_cols": [
+        "resting_hr",
+        "sleep_score_3d_avg",
+        "readiness_7d_avg",
+        "day_of_week",
+        "deep_sleep_score",
+        "sleep_baseline_14d",
+        "tss",
+        "ctl"
+      ]
+    },
+    {
+      "train_end": 142,
+      "test_start": 142,
+      "test_end": 149,
+      "n_train": 142,
+      "mae": 3.506808005211876,
+      "rmse": 4.768162238996054,
+      "r2": -0.02392756041544586,
+      "feature_cols": [
+        "resting_hr",
+        "readiness_7d_avg",
+        "sleep_score_3d_avg",
+        "deep_sleep_score",
+        "sleep_baseline_14d",
+        "day_of_week",
+        "tss",
+        "had_workout"
+      ]
+    },
+    {
+      "train_end": 149,
+      "test_start": 149,
+      "test_end": 156,
+      "n_train": 149,
+      "mae": 3.4900344022798016,
+      "rmse": 4.510709867143372,
+      "r2": -0.515165154668213,
+      "feature_cols": [
+        "readiness_7d_avg",
+        "resting_hr",
+        "sleep_score_3d_avg",
+        "total_sleep_score",
+        "day_of_week",
+        "deep_sleep_score",
+        "tsb",
+        "had_workout"
+      ]
+    },
+    {
+      "train_end": 156,
+      "test_start": 156,
+      "test_end": 163,
+      "n_train": 156,
+      "mae": 2.874978324448654,
+      "rmse": 3.370379763777376,
+      "r2": 0.31112187147039383,
+      "feature_cols": [
+        "readiness_7d_avg",
+        "resting_hr",
+        "day_of_week",
+        "sleep_score_3d_avg",
+        "deep_sleep_score",
+        "hrv_2day_change",
+        "tss",
+        "sleep_debt_7d"
+      ]
+    },
+    {
+      "train_end": 163,
+      "test_start": 163,
+      "test_end": 170,
+      "n_train": 163,
+      "mae": 2.7043404916735705,
+      "rmse": 2.9966054349849367,
+      "r2": -0.18919611490832944,
+      "feature_cols": [
+        "readiness_7d_avg",
+        "day_of_week",
+        "resting_hr",
+        "deep_sleep_score",
+        "total_sleep_score",
+        "sleep_score_3d_avg",
+        "sleep_debt_7d",
+        "hrv_2day_change"
+      ]
+    },
+    {
+      "train_end": 170,
+      "test_start": 170,
+      "test_end": 177,
+      "n_train": 170,
+      "mae": 2.7109308320657055,
+      "rmse": 3.5096542373597943,
+      "r2": -0.13452250079898564,
+      "feature_cols": [
+        "readiness_7d_avg",
+        "day_of_week",
+        "resting_hr",
+        "sleep_score_3d_avg",
+        "ctl",
+        "deep_sleep_score",
+        "sleep_debt_7d",
+        "rem_sleep_score"
+      ]
+    },
+    {
+      "train_end": 177,
+      "test_start": 177,
+      "test_end": 184,
+      "n_train": 177,
+      "mae": 1.5839160981091018,
+      "rmse": 2.095160018363058,
+      "r2": -0.9554098147709769,
+      "feature_cols": [
+        "readiness_7d_avg",
+        "day_of_week",
+        "resting_hr",
+        "sleep_score_3d_avg",
+        "rem_sleep_score",
+        "had_workout",
+        "ctl",
+        "sleep_debt_7d"
+      ]
+    },
+    {
+      "train_end": 184,
+      "test_start": 184,
+      "test_end": 191,
+      "n_train": 184,
+      "mae": 6.093881911614233,
+      "rmse": 7.555312310422359,
+      "r2": -0.2056269229711043,
+      "feature_cols": [
+        "readiness_7d_avg",
+        "resting_hr",
+        "day_of_week",
+        "ctl",
+        "total_sleep_score",
+        "deep_sleep_score",
+        "tss",
+        "sleep_score_3d_avg"
+      ]
+    },
+    {
+      "train_end": 191,
+      "test_start": 191,
+      "test_end": 198,
+      "n_train": 191,
+      "mae": 3.8976360565644677,
+      "rmse": 5.0240380473200075,
+      "r2": -1.7731097684866204,
+      "feature_cols": [
+        "readiness_7d_avg",
+        "resting_hr",
+        "day_of_week",
+        "ctl",
+        "total_sleep_score",
+        "deep_sleep_score",
+        "tss",
+        "sleep_score_3d_avg"
+      ]
+    },
+    {
+      "train_end": 198,
+      "test_start": 198,
+      "test_end": 205,
+      "n_train": 198,
+      "mae": 8.94468819993735,
+      "rmse": 14.330432052335818,
+      "r2": -0.9592489987391106,
+      "feature_cols": [
+        "readiness_7d_avg",
+        "day_of_week",
+        "resting_hr",
+        "deep_sleep_score",
+        "total_sleep_score",
+        "sleep_score_3d_avg",
+        "tss",
+        "sleep_debt_7d"
+      ]
+    },
+    {
+      "train_end": 205,
+      "test_start": 205,
+      "test_end": 212,
+      "n_train": 205,
+      "mae": 7.148813560293315,
+      "rmse": 9.053958157497577,
+      "r2": -1.2340009775128644,
+      "feature_cols": [
+        "readiness_7d_avg",
+        "day_of_week",
+        "resting_hr",
+        "deep_sleep_score",
+        "total_sleep_score",
+        "sleep_score_3d_avg",
+        "tss",
+        "sleep_debt_7d"
+      ]
+    },
+    {
+      "train_end": 212,
+      "test_start": 212,
+      "test_end": 219,
+      "n_train": 212,
+      "mae": 4.870364971395072,
+      "rmse": 7.18611273791108,
+      "r2": 0.2266593527455908,
+      "feature_cols": [
+        "readiness_7d_avg",
+        "day_of_week",
+        "resting_hr",
+        "deep_sleep_score",
+        "total_sleep_score",
+        "sleep_score_3d_avg",
+        "tss",
+        "sleep_debt_7d"
+      ]
+    },
+    {
+      "train_end": 219,
+      "test_start": 219,
+      "test_end": 226,
+      "n_train": 219,
+      "mae": 3.6379942283590316,
+      "rmse": 4.583458419710796,
+      "r2": 0.5153500644182336,
+      "feature_cols": [
+        "readiness_7d_avg",
+        "day_of_week",
+        "resting_hr",
+        "deep_sleep_score",
+        "total_sleep_score",
+        "sleep_score_3d_avg",
+        "tss",
+        "sleep_debt_7d"
+      ]
     }
   ]
 }
